@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+AppPackages/
+BundleArtifacts/
+TestResults/
+dist/
+# Sign-in client IDs and secret for this build (see README: Setting up sign-in)
+src/StreakUp.App/Services/AuthConfig.Local.cs

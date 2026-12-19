@@ -1,0 +1,56 @@
+<!--
+  SeedQuest website installer: a per-user MSI (no admin prompt) built from the self-contained publish output.
+  Build with build-installer.ps1. Keep UpgradeCode fixed forever; bump Version for each release so a new MSI
+  upgrades the old one in place. Habits and settings in %LOCALAPPDATA%\StreakUp are never touched.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="SeedQuest"
+           Manufacturer="Akholo Farms"
+           Version="$(Version)"
+           UpgradeCode="D6FA31CF-E844-4E54-A59E-79AC864481E2"
+           Scope="perUser"
+           Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of SeedQuest is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon" SourceFile="$(PublishDir)\Assets\Brand\AppIcon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="SeedQuest" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="6C1E7A0B-2F7D-4B8C-9D51-3E0A4F2B7C11">
+        <Shortcut Id="SeedQuestShortcut"
+                  Name="SeedQuest"
+                  Description="Grow your habits, one day at a time"
+                  Target="[INSTALLFOLDER]SeedQuest.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\Akholo Farms\SeedQuest" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(PublishDir)\**" />
+    </ComponentGroup>
+
+    <!-- Per-user folders need explicit removal so uninstall doesn't leave empty folders behind. -->
+    <Component Id="InstallFolderCleanup" Directory="INSTALLFOLDER" Guid="0B7F3D2E-5A41-4C9B-8E6F-1D2C3B4A5E60">
+      <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDir" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Akholo Farms\SeedQuest" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="InstallFolderCleanup" />
+    </Feature>
+  </Package>
+</Wix>

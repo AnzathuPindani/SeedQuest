@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="StreakUp.App.Views.HabitsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:StreakUp.App.Controls"
+    xmlns:vm="using:StreakUp.App.ViewModels"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="1180" Padding="12,6,32,32" Spacing="14">
+            <Grid Margin="0,0,0,4">
+                <StackPanel>
+                    <TextBlock Text="My habits" FontSize="22" FontFamily="{StaticResource SuFontExtraBold}" FontWeight="ExtraBold" Foreground="{ThemeResource SuTextBrush}" />
+                    <TextBlock Text="What you do, how long it takes, and which days count." Style="{StaticResource SuCaptionText}" />
+                </StackPanel>
+                <Button Style="{StaticResource SuPrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Click="New_Click" AutomationProperties.Name="New habit" ToolTipService.ToolTip="New habit (Ctrl+N)">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="12" />
+                        <TextBlock Text="New habit" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Column headings -->
+            <Grid Padding="20,0" ColumnSpacing="16" Visibility="{x:Bind c:BindHelpers.Show(ViewModel.HasRows)}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="44" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.4*" />
+                    <ColumnDefinition Width="80" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" Text="HABIT" Style="{StaticResource SuLabelText}" />
+                <TextBlock Grid.Column="2" Text="EACH TIME" Style="{StaticResource SuLabelText}" />
+                <TextBlock Grid.Column="3" Text="STREAK" Style="{StaticResource SuLabelText}" />
+                <TextBlock Grid.Column="4" Text="GOAL" Style="{StaticResource SuLabelText}" />
+            </Grid>
+
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Rows}">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="10" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HabitRow">
+                        <Border Style="{StaticResource SuCardStyle}" Padding="20,14">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="1.4*" />
+                                    <ColumnDefinition Width="80" />
+                                </Grid.ColumnDefinitions>
+
+                                <c:DayCell State="{x:Bind TodayState}" Description="{x:Bind TodayDescription}" Diameter="40" />
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource SuTitleText}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{x:Bind Schedule}" Style="{StaticResource SuCaptionText}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Duration}" Style="{StaticResource SuBodyText}" />
+                                    <TextBlock Text="{x:Bind XpText}" FontSize="12" Foreground="{ThemeResource SuAccentTextBrush}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind StreakText}" Style="{StaticResource SuBodyText}" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind BestText}" Style="{StaticResource SuCaptionText}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="4" VerticalAlignment="Center" Spacing="6">
+                                    <TextBlock Text="{x:Bind GoalText}" Style="{StaticResource SuCaptionText}" />
+                                    <Grid Height="6" CornerRadius="3" Background="{ThemeResource SuTrackBrush}"
+                                          Visibility="{x:Bind c:BindHelpers.Show(HasGoal)}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="{x:Bind c:BindHelpers.Star(GoalPercent)}" />
+                                            <ColumnDefinition Width="{x:Bind c:BindHelpers.StarRemaining(GoalPercent)}" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border CornerRadius="3" Background="{ThemeResource SuAccentBrush}" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource SuIconButton}" Tag="{x:Bind Habit}" Click="Edit_Click"
+                                            AutomationProperties.Name="{x:Bind c:BindHelpers.Label('Edit', Name)}" ToolTipService.ToolTip="Edit">
+                                        <FontIcon Glyph="&#xE70F;" FontSize="12" />
+                                    </Button>
+                                    <Button Style="{StaticResource SuIconButton}" Tag="{x:Bind Habit}" Click="Delete_Click"
+                                            AutomationProperties.Name="{x:Bind c:BindHelpers.Label('Delete', Name)}" ToolTipService.ToolTip="Delete">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="12" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+
+            <!-- Empty -->
+            <Border Style="{StaticResource SuCardStyle}" Padding="40" Visibility="{x:Bind c:BindHelpers.Show(ViewModel.IsEmpty)}">
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                    <c:DayCell State="Open" Diameter="48" HorizontalAlignment="Center" />
+                    <TextBlock Text="Your habit list is empty" Style="{StaticResource SuTitleText}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Add a habit, choose how long it takes and which days it happens. SeedQuest handles the rest."
+                               Style="{StaticResource SuCaptionText}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="320" />
+                    <Button Style="{StaticResource SuPrimaryButton}" Content="Add a habit" HorizontalAlignment="Center" Click="New_Click" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

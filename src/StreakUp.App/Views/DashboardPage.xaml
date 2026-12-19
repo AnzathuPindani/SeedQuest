@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="StreakUp.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:StreakUp.App.Controls"
+    xmlns:vm="using:StreakUp.App.ViewModels"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <!-- One column when the window is narrow (snapped, small screens, tablets in portrait). -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="900" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="RightColumn.Width" Value="0" />
+                        <Setter Target="LayoutGrid.ColumnSpacing" Value="0" />
+                        <Setter Target="LayoutGrid.Padding" Value="12,6,16,24" />
+                        <Setter Target="WeekCard.(Grid.Column)" Value="0" />
+                        <Setter Target="WeekCard.(Grid.Row)" Value="3" />
+                        <Setter Target="CalendarCard.(Grid.Column)" Value="0" />
+                        <Setter Target="CalendarCard.(Grid.Row)" Value="4" />
+                        <Setter Target="CalendarCard.(Grid.RowSpan)" Value="1" />
+                        <Setter Target="ConsistencyCard.(Grid.Row)" Value="5" />
+                        <Setter Target="BadgesCard.(Grid.Row)" Value="6" />
+                        <Setter Target="HeroRightColumn.Width" Value="0" />
+                        <Setter Target="HeroGrid.ColumnSpacing" Value="0" />
+                        <Setter Target="HeroGrid.RowSpacing" Value="18" />
+                        <Setter Target="LevelPanel.(Grid.Column)" Value="0" />
+                        <Setter Target="LevelPanel.(Grid.Row)" Value="1" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid x:Name="LayoutGrid" MaxWidth="1180" Padding="12,6,32,32" RowSpacing="14" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="RightColumn" Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.ColumnSpan="2" Margin="0,0,0,4">
+                <TextBlock Text="{x:Bind ViewModel.DateText}" FontSize="22" FontFamily="{StaticResource SuFontExtraBold}" FontWeight="ExtraBold"
+                           Foreground="{ThemeResource SuTextBrush}" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                    <Border Style="{StaticResource SuPillStyle}" Height="34" CornerRadius="17" Padding="12,0"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.FreezesTooltip, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <c:DayCell State="Frozen" Diameter="20" />
+                            <TextBlock Text="{x:Bind ViewModel.FreezesText, Mode=OneWay}" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource SuPrimaryButton}" Click="NewHabit_Click"
+                            AutomationProperties.Name="New habit" ToolTipService.ToolTip="New habit (Ctrl+N)">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="12" />
+                            <TextBlock Text="New habit" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Hero -->
+            <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource SuHeroBrush}"
+                    CornerRadius="{StaticResource SuRadiusCard}" Padding="28,24">
+                <Grid x:Name="HeroGrid" ColumnSpacing="32">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition x:Name="HeroRightColumn" Width="400" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{x:Bind ViewModel.Greeting}" FontSize="11" CharacterSpacing="60"
+                                   Foreground="{StaticResource SuHeroMutedBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.HeroStreak, Mode=OneWay}" FontSize="52" FontFamily="{StaticResource SuFontExtraBold}" FontWeight="ExtraBold"
+                                   CharacterSpacing="-30" Foreground="{StaticResource SuHeroTextBrush}" Margin="0,10,0,0" />
+                        <TextBlock Text="{x:Bind ViewModel.HeroSubtitle, Mode=OneWay}" FontSize="13"
+                                   Foreground="{StaticResource SuHeroMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel x:Name="LevelPanel" Grid.Column="1" VerticalAlignment="Bottom" Spacing="10">
+                        <Grid>
+                            <TextBlock Text="{x:Bind ViewModel.LevelText, Mode=OneWay}" FontSize="13" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SuHeroTextBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.XpText, Mode=OneWay}" FontSize="13" HorizontalAlignment="Right"
+                                       Foreground="{StaticResource SuHeroMutedBrush}" />
+                        </Grid>
+                        <Grid Height="8" CornerRadius="4" Background="{StaticResource SuHeroTrackBrush}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{x:Bind c:BindHelpers.Star(ViewModel.LevelPercent), Mode=OneWay}" />
+                                <ColumnDefinition Width="{x:Bind c:BindHelpers.StarRemaining(ViewModel.LevelPercent), Mode=OneWay}" />
+                            </Grid.ColumnDefinitions>
+                            <Border CornerRadius="4" Background="{ThemeResource SuAccentBrush}" />
+                        </Grid>
+                        <Border Background="{StaticResource SuHeroChipBrush}" CornerRadius="{StaticResource SuRadiusPill}"
+                                Padding="11,5" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Bind ViewModel.NextBadgeText, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SuHeroTextBrush}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Today's missions -->
+            <Border x:Name="MissionsCard" Grid.Row="2" Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Missions" Style="{StaticResource SuTitleText}" />
+                            <TextBlock Text="{x:Bind ViewModel.MissionsSummary, Mode=OneWay}" Style="{StaticResource SuCaptionText}" />
+                        </StackPanel>
+                        <Border Style="{StaticResource SuPillStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Visibility="{x:Bind c:BindHelpers.Show(ViewModel.HasHabits)}">
+                            <TextBlock Text="{x:Bind ViewModel.MissionsXpText, Mode=OneWay}" Style="{StaticResource SuCaptionText}" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Today and the catch-up days: forgot to tick yesterday? Fix it here. -->
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.DayChoices}" Margin="0,12,0,0" IsTabStop="False"
+                                  Visibility="{x:Bind c:BindHelpers.Show(ViewModel.HasHabits)}" AutomationProperties.Name="Choose a day">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DayChoice">
+                                <RadioButton Style="{StaticResource SuChip}" GroupName="MissionDay" Content="{x:Bind Label}"
+                                             IsChecked="{x:Bind IsSelected}" Tag="{x:Bind Date}" Checked="Day_Checked"
+                                             AutomationProperties.Name="{x:Bind Description}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Missions}" Margin="0,8,0,0" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MissionItem">
+                                <Grid Padding="0,6" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource SuCardBorderBrush}" ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{x:Bind IsDone, Mode=TwoWay}" MinWidth="0" HorizontalAlignment="Stretch"
+                                              AutomationProperties.Name="{x:Bind Name}">
+                                        <StackPanel Opacity="{x:Bind NameOpacity, Mode=OneWay}">
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource SuBodyText}"
+                                                       TextDecorations="{x:Bind NameDecorations, Mode=OneWay}" />
+                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SuCaptionText}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <Button Grid.Column="1" Style="{StaticResource SuIconButton}" Tag="{x:Bind Habit}" Click="Focus_Click"
+                                            Visibility="{x:Bind c:BindHelpers.Show(CanFocus), Mode=OneWay}"
+                                            ToolTipService.ToolTip="{x:Bind FocusTip}"
+                                            AutomationProperties.Name="{x:Bind c:BindHelpers.Label('Start focus timer for', Name)}">
+                                        <FontIcon Glyph="&#xE768;" FontSize="11" />
+                                    </Button>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind XpText}" FontSize="12" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold"
+                                               Foreground="{ThemeResource SuAccentTextBrush}" VerticalAlignment="Center" MinWidth="26" TextAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- First run -->
+                    <StackPanel Visibility="{x:Bind c:BindHelpers.Show(ViewModel.HasNoHabits)}" Spacing="12" Margin="0,24,0,12"
+                                HorizontalAlignment="Center">
+                        <c:DayCell State="Open" Diameter="48" HorizontalAlignment="Center" />
+                        <TextBlock Text="No habits yet" Style="{StaticResource SuTitleText}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Pick something small you can do today. You can add more later."
+                                   Style="{StaticResource SuCaptionText}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="260" />
+                        <Button Style="{StaticResource SuPrimaryButton}" Content="Add your first habit" HorizontalAlignment="Center"
+                                Click="NewHabit_Click" />
+                    </StackPanel>
+
+                    <TextBlock Visibility="{x:Bind c:BindHelpers.Show(ViewModel.IsRestDay)}" Margin="0,16,0,8"
+                               Text="Nothing is scheduled today. Rest days never break your streak."
+                               Style="{StaticResource SuCaptionText}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Streak calendar -->
+            <Border x:Name="CalendarCard" Grid.Row="2" Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind ViewModel.YearText, Mode=OneWay}" Style="{StaticResource SuCaptionText}" />
+                            <TextBlock Text="{x:Bind ViewModel.MonthTitle, Mode=OneWay}" FontSize="26" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold"
+                                       Foreground="{ThemeResource SuTextBrush}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <Button Style="{StaticResource SuIconButton}" Command="{x:Bind ViewModel.PreviousMonthCommand}"
+                                    AutomationProperties.Name="Previous month">
+                                <FontIcon Glyph="&#xE76B;" FontSize="10" />
+                            </Button>
+                            <Button Style="{StaticResource SuIconButton}" Command="{x:Bind ViewModel.NextMonthCommand}"
+                                    AutomationProperties.Name="Next month">
+                                <FontIcon Glyph="&#xE76C;" FontSize="10" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.WeekdayHeaders}" Margin="0,18,0,4">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MaximumRowsOrColumns="7" MinItemWidth="40" MinItemHeight="20" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{x:Bind}" Style="{StaticResource SuLabelText}" HorizontalTextAlignment="Center" />
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.CalendarCells}">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MaximumRowsOrColumns="7" MinItemWidth="40" MinItemHeight="46" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CalendarCellItem">
+                                <c:DayCell Text="{x:Bind Text}" State="{x:Bind State}" Description="{x:Bind Description}" Diameter="40" />
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+
+                    <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,14,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <c:DayCell State="Done" Diameter="20" />
+                            <TextBlock Text="Done" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <c:DayCell State="Frozen" Diameter="20" />
+                            <TextBlock Text="Rain day" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Ellipse Width="6" Height="6" Fill="{ThemeResource SuMissedBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="Missed" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <c:DayCell State="Open" Diameter="20" />
+                            <TextBlock Text="Today" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Text="{x:Bind ViewModel.CalendarFooter, Mode=OneWay}" Style="{StaticResource SuCaptionText}"
+                               Margin="0,12,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Consistency -->
+            <Border x:Name="ConsistencyCard" Grid.Row="3" Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Consistency" Style="{StaticResource SuTitleText}" />
+                    <TextBlock Text="Last 30 days" Style="{StaticResource SuCaptionText}" />
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6" HorizontalAlignment="Center">
+                            <c:RingGauge Value="{x:Bind ViewModel.DoneShare, Mode=OneWay}" BrushKey="SuSuccessBrush" Label="Completed" />
+                            <TextBlock Text="Completed" Style="{StaticResource SuCaptionText}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Center">
+                            <c:RingGauge Value="{x:Bind ViewModel.RestShare, Mode=OneWay}" BrushKey="SuNeutralRingBrush" Label="Rest or rain days" />
+                            <TextBlock Text="Rest or rain" Style="{StaticResource SuCaptionText}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="6" HorizontalAlignment="Center">
+                            <c:RingGauge Value="{x:Bind ViewModel.MissedShare, Mode=OneWay}" BrushKey="SuMissedBrush" Label="Missed" />
+                            <TextBlock Text="Missed" Style="{StaticResource SuCaptionText}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Badges -->
+            <Border x:Name="BadgesCard" Grid.Row="4" Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Badges" Style="{StaticResource SuTitleText}" />
+                    <TextBlock Text="{x:Bind ViewModel.BadgesSummary, Mode=OneWay}" Style="{StaticResource SuCaptionText}" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Badges}" Margin="0,16,0,0">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MaximumRowsOrColumns="4" MinItemWidth="90" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BadgeItem">
+                                <StackPanel Spacing="2" Opacity="{x:Bind Opacity}">
+                                    <c:ShieldBadge Number="{x:Bind Number}" Earned="{x:Bind Earned}" BrushKey="{x:Bind BrushKey}" Margin="0,0,0,6" />
+                                    <TextBlock Text="{x:Bind Title}" FontSize="12" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                               Foreground="{ThemeResource SuTextBrush}" />
+                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="11" HorizontalAlignment="Center"
+                                               Foreground="{ThemeResource SuMutedBrush}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+
+            <!-- This week -->
+            <Border x:Name="WeekCard" Grid.Row="4" Grid.Column="1" Style="{StaticResource SuCardStyle}">
+                <StackPanel Spacing="16">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{ThemeResource SuInverseBrush}">
+                            <Viewbox Width="18" Height="18">
+                                <Path Fill="{ThemeResource SuAccentBrush}" Data="M11.2,21 L12.8,21 L12.8,11.5 L11.2,11.5 Z M12,13.5 Q5,14 3.5,7 Q10.5,6.5 12,13.5 Z M12,11.5 Q12.5,4 20.5,2.5 Q20.5,10.5 12,11.5 Z" />
+                            </Viewbox>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind ViewModel.BannerTitle, Mode=OneWay}" Style="{StaticResource SuTitleText}" />
+                            <TextBlock Text="{x:Bind ViewModel.BannerSubtitle, Mode=OneWay}" Style="{StaticResource SuCaptionText}" />
+                        </StackPanel>
+                    </Grid>
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Week}">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MaximumRowsOrColumns="7" MinItemWidth="44" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:WeekCellItem">
+                                <StackPanel Spacing="6">
+                                    <c:DayCell State="{x:Bind State}" Description="{x:Bind Description}" Diameter="38" />
+                                    <TextBlock Text="{x:Bind Label}" FontSize="11" HorizontalAlignment="Center"
+                                               Opacity="{x:Bind LabelOpacity}" Foreground="{ThemeResource SuTextBrush}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

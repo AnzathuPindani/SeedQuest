@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="StreakUp.App.Views.BadgesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:StreakUp.App.Controls"
+    xmlns:vm="using:StreakUp.App.ViewModels"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="1180" Padding="12,6,32,32" Spacing="14">
+            <StackPanel Margin="0,0,0,4">
+                <TextBlock Text="Badges and ranks" FontSize="22" FontFamily="{StaticResource SuFontExtraBold}" FontWeight="ExtraBold" Foreground="{ThemeResource SuTextBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.Summary}" Style="{StaticResource SuCaptionText}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Streak badges" Style="{StaticResource SuTitleText}" />
+                    <TextBlock Text="Earned from your best streak, so they're yours to keep." Style="{StaticResource SuCaptionText}" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Badges}" Margin="0,20,0,4">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MaximumRowsOrColumns="5" MinItemWidth="140" MinRowSpacing="20" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BadgeItem">
+                                <StackPanel Spacing="2" Opacity="{x:Bind Opacity}">
+                                    <c:ShieldBadge Number="{x:Bind Number}" Earned="{x:Bind Earned}" BrushKey="{x:Bind BrushKey}" Margin="0,0,0,8" />
+                                    <TextBlock Text="{x:Bind Title}" FontSize="13" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                               Foreground="{ThemeResource SuTextBrush}" />
+                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center"
+                                               TextWrapping="Wrap" MaxWidth="130" Foreground="{ThemeResource SuMutedBrush}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SuCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <c:DayCell State="Frozen" Diameter="48" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock Text="{x:Bind ViewModel.FreezesTitle}" Style="{StaticResource SuTitleText}" />
+                        <TextBlock Style="{StaticResource SuCaptionText}" TextWrapping="Wrap"
+                                   Text="Earn one for every 7 full days in a row and hold up to 2. Miss a day and one is used for you, so the streak survives." />
+                        <TextBlock Text="{x:Bind ViewModel.FreezesProgress}" Style="{StaticResource SuBodyText}" Margin="0,8,0,0" />
+                        <TextBlock Text="{x:Bind ViewModel.FreezesUsed}" Style="{StaticResource SuCaptionText}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SuCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Ranks" Style="{StaticResource SuTitleText}" />
+                    <TextBlock Text="Every check-in earns XP. Longer sessions, perfect days and long streaks earn more." Style="{StaticResource SuCaptionText}" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Ranks}" Margin="0,14,0,0">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Spacing="0" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RankRow">
+                                <Grid Padding="0,10" ColumnSpacing="16" BorderThickness="0,0,0,1"
+                                      BorderBrush="{ThemeResource SuCardBorderBrush}" Opacity="{x:Bind Opacity}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind Level}" Style="{StaticResource SuLabelText}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource SuBodyText}" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold" />
+                                        <Border Background="{ThemeResource SuAccentSoftBrush}" CornerRadius="{StaticResource SuRadiusPill}" Padding="8,2"
+                                                Visibility="{x:Bind c:BindHelpers.Show(IsCurrent)}">
+                                            <TextBlock Text="You are here" FontSize="11" Foreground="{ThemeResource SuAccentTextBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Range}" Style="{StaticResource SuCaptionText}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

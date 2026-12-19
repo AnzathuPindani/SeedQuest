@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="StreakUp.App.Views.HabitDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnPrimaryClick">
+
+    <StackPanel Spacing="16" Width="420">
+        <TextBox x:Name="NameBox" Header="What do you want to do?" PlaceholderText="e.g. Read, Morning run, Practise guitar"
+                 MaxLength="60" TextChanged="OnInputChanged" />
+
+        <ComboBox x:Name="DurationBox" Header="How long each time?" HorizontalAlignment="Stretch" IsEditable="True"
+                  PlaceholderText="Pick or type, e.g. 25 or 1.5 h"
+                  SelectionChanged="OnInputChanged" TextSubmitted="Duration_TextSubmitted" />
+
+        <StackPanel Spacing="8">
+            <TextBlock Text="Which days?" />
+            <StackPanel x:Name="DayToggles" Orientation="Horizontal" Spacing="6" />
+            <StackPanel Orientation="Horizontal" Spacing="4" Margin="-8,0,0,0">
+                <HyperlinkButton Content="Every day" Click="EveryDay_Click" FontSize="12" />
+                <HyperlinkButton Content="Weekdays" Click="Weekdays_Click" FontSize="12" />
+                <HyperlinkButton Content="Weekends" Click="Weekends_Click" FontSize="12" />
+            </StackPanel>
+        </StackPanel>
+
+        <ComboBox x:Name="GoalBox" Header="Keep it up for" HorizontalAlignment="Stretch" SelectionChanged="OnInputChanged" />
+
+        <StackPanel Spacing="6">
+            <Grid>
+                <TextBlock Text="Remind me" VerticalAlignment="Center" />
+                <ToggleSwitch x:Name="ReminderSwitch" HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                              Toggled="OnInputChanged" AutomationProperties.Name="Remind me" />
+            </Grid>
+            <TimePicker x:Name="ReminderPicker" HorizontalAlignment="Stretch" MinuteIncrement="5"
+                        TimeChanged="OnInputChanged" AutomationProperties.Name="Reminder time" />
+        </StackPanel>
+
+        <Border Background="{ThemeResource SuAccentSoftBrush}" CornerRadius="10" Padding="14,10">
+            <TextBlock x:Name="PreviewText" TextWrapping="Wrap" FontSize="13" Foreground="{ThemeResource SuTextBrush}" />
+        </Border>
+    </StackPanel>
+</ContentDialog>
