@@ -42,7 +42,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Custom title bar (drag region). The Bauhaus Farm mark comes from the Akholo Farms master files, on Cream. -->
+        <!-- Custom title bar (drag region). The Akholo Farm monoline icon comes from the Akholo Farms master files, on Cream. -->
         <Grid x:Name="TitleBar" Grid.ColumnSpan="2" Padding="24,0,0,0">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                 <Border Width="28" Height="28" CornerRadius="7">

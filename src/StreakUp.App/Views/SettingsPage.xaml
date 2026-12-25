@@ -150,7 +150,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Border Width="56" Height="56" CornerRadius="12">
-                        <Image Source="ms-appx:///Assets/Brand/BauhausFarm.png" Width="56" Height="56" AutomationProperties.Name="Akholo Farms" />
+                        <Image Source="ms-appx:///Assets/Brand/AkholoFarmIcon.png" Width="56" Height="56" AutomationProperties.Name="Akholo Farms" />
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                         <TextBlock Text="SeedQuest by Akholo Farms" Style="{StaticResource SuTitleText}" />

@@ -10,7 +10,7 @@ The UI follows the Akholo Farms Brand Guidelines v1.0:
 
 - **Colours** ([Tokens.xaml](src/StreakUp.App/Themes/Tokens.xaml)): Cream and Forest base, Deep Green for actions, Leaf green for done days, Rice Gold for XP and badges, Tomato only for missed days. Dark theme uses Forest surfaces with Rice Gold actions.
 - **Type**: Poppins (bundled under the SIL Open Font License, see `Assets/Fonts/OFL.txt`). ExtraBold for headlines, SemiBold for card titles, Medium for labels.
-- **Mark**: the Bauhaus Farm mark (concept S2-03), copied unaltered from the master files into `Assets/Brand` (`BauhausFarm.png`/`.svg`, on Cream). `AppTile.png` and `AppIcon.ico` are the same image with some of the empty Cream border trimmed so it stays legible at small sizes; they're used for the title bar, window, taskbar and notifications.
+- **Mark**: the Akholo Farm monoline icon ("Official - Monoline Badge" set, "icon - dark on light": the circle, sun, wheat and field rows, on Cream), copied unaltered from the master files into `Assets/Brand` (`AkholoFarmIcon.png`/`.svg`). `AppTile.png` (256 px) and `AppIcon.ico` (16–256 px) are resized from the same image; they're used for the title bar, window, taskbar, installer and notifications. The full badge with the "AKHOLO FARM / FARM TO SERVE" lettering isn't used inside the app, because the text can't be read at these small sizes.
 
 ## Features
 
