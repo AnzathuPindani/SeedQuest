@@ -1,4 +1,4 @@
-# SeedQuest by Akholo Farms
+# SeedQuest by Akholo Farm
 
 A native Windows habit tracker with RPG-style streaks, XP, levels and badges. Personal and offline-first.
 
@@ -6,7 +6,7 @@ The source folders and code namespaces are still called `StreakUp` (the app's wo
 
 ## Brand
 
-The UI follows the Akholo Farms Brand Guidelines v1.0:
+The UI follows the Akholo Farm Brand Guidelines v1.0:
 
 - **Colours** ([Tokens.xaml](src/StreakUp.App/Themes/Tokens.xaml)): Cream and Forest base, Deep Green for actions, Leaf green for done days, Rice Gold for XP and badges, Tomato only for missed days. Dark theme uses Forest surfaces with Rice Gold actions.
 - **Type**: Poppins (bundled under the SIL Open Font License, see `Assets/Fonts/OFL.txt`). ExtraBold for headlines, SemiBold for card titles, Medium for labels.
@@ -59,9 +59,9 @@ Without this file the app still builds and runs, with sign-in hidden. Use the sa
 
 ### Google (about 10 minutes)
 
-1. In [Google Cloud console](https://console.cloud.google.com), create a project (e.g. "Akholo Farms SeedQuest").
+1. In [Google Cloud console](https://console.cloud.google.com), create a project (e.g. "Akholo Farm SeedQuest").
 2. **APIs & Services → Library**: enable the **Google Drive API**.
-3. **OAuth consent screen**: External, app name "SeedQuest", Akholo Farms support email and logo. Scopes: `openid`, `email`, `profile`, `.../auth/drive.appdata`. While in Testing, add your Google accounts as test users.
+3. **OAuth consent screen**: External, app name "SeedQuest", Akholo Farm support email and logo. Scopes: `openid`, `email`, `profile`, `.../auth/drive.appdata`. While in Testing, add your Google accounts as test users.
 4. **Credentials → Create credentials → OAuth client ID**, type **Desktop app**.
 5. Copy the client ID and client secret into `googleClientId` and `googleClientSecret` in `AuthConfig.Local.cs`. Google documents desktop secrets as not confidential; PKCE protects the sign-in.
 6. Before release, publish the consent screen. `drive.appdata` is a non-sensitive scope, so it doesn't need Google's security assessment.

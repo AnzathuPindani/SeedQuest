@@ -35,6 +35,12 @@ public sealed class AppState
     {
         _store = store;
         Reload();
+        // A fresh demo starts with the sample history so it is ready to show.
+        if (DemoMode.IsOn && _habits.Count == 0 && !Onboarded)
+        {
+            ReplaceWithSampleHistory();
+            Onboarded = true;
+        }
     }
 
     /// <summary>Raised after any change to habits or check-ins (not for settings).</summary>
@@ -123,7 +129,7 @@ public sealed class AppState
 
     public void ReplaceWithSampleHistory()
     {
-        var (habits, log) = SampleData.Create(Today);
+        var (habits, log) = SampleData.Create(Today, farmTeam: DemoMode.IsOn);
         _store.EraseHistory();
         foreach (var habit in habits) _store.SaveHabit(habit);
         foreach (var (habitId, date) in log.Entries) _store.SetCompletion(habitId, date, true);
@@ -167,6 +173,7 @@ public sealed class AppState
         _freezes = StreakFreezes.Compute(_habits, Log, Today);
     }
 
-    public static string DefaultDatabasePath() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StreakUp", "streakup.db");
+    public static string DefaultDatabasePath() => DemoMode.Folder is { } demo
+        ? Path.Combine(demo, "streakup.db")
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StreakUp", "streakup.db");
 }

@@ -30,7 +30,7 @@ public sealed partial class MainWindow : Window
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBar);
-        AppWindow.Title = "SeedQuest by Akholo Farms";
+        AppWindow.Title = "SeedQuest by Akholo Farm";
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Brand", "AppIcon.ico"));
         SizeToScreen();
 
@@ -47,15 +47,18 @@ public sealed partial class MainWindow : Window
         AppState.Current.Changed += UpdateLevelCard;
         UpdateLevelCard();
 
-        AppState.Current.Changed += RescheduleReminders;
-        RescheduleReminders();
-        ReminderService.Activated += OnReminderActivated;
-        Closed += (_, _) => ReminderService.Unregister();
-
         var account = AccountManager.Current;
-        account.Initialize(WinRT.Interop.WindowNative.GetWindowHandle(this));
-        account.Changed += () => DispatcherQueue.TryEnqueue(UpdateAccountCard);
-        SyncService.Current.Initialize();
+        if (!DemoMode.IsOn)
+        {
+            AppState.Current.Changed += RescheduleReminders;
+            RescheduleReminders();
+            ReminderService.Activated += OnReminderActivated;
+            Closed += (_, _) => ReminderService.Unregister();
+
+            account.Initialize(WinRT.Interop.WindowNative.GetWindowHandle(this));
+            account.Changed += () => DispatcherQueue.TryEnqueue(UpdateAccountCard);
+            SyncService.Current.Initialize();
+        }
         UpdateAccountCard();
 
         FocusService.Current.Changed += UpdateFocusBar;
@@ -66,6 +69,7 @@ public sealed partial class MainWindow : Window
         {
             // Start without a keyboard focus ring on the menu.
             TodayNav.Focus(FocusState.Pointer);
+            if (DemoMode.IsOn) return;
             await account.RestoreAsync();
             await SyncAndResolveAsync();
         };

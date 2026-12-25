@@ -150,10 +150,10 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Border Width="56" Height="56" CornerRadius="12">
-                        <Image Source="ms-appx:///Assets/Brand/AkholoFarmIcon.png" Width="56" Height="56" AutomationProperties.Name="Akholo Farms" />
+                        <Image Source="ms-appx:///Assets/Brand/AkholoFarmIcon.png" Width="56" Height="56" AutomationProperties.Name="Akholo Farm" />
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                        <TextBlock Text="SeedQuest by Akholo Farms" Style="{StaticResource SuTitleText}" />
+                        <TextBlock Text="SeedQuest by Akholo Farm" Style="{StaticResource SuTitleText}" />
                         <TextBlock Text="Raised with a parent's care. Small habits, tended every day." Style="{StaticResource SuCaptionText}" TextWrapping="Wrap" />
                         <TextBlock Text="Poppins font by Indian Type Foundry, SIL Open Font License." Style="{StaticResource SuCaptionText}" Opacity="0.7" />
                     </StackPanel>

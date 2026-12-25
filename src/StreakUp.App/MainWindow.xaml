@@ -42,16 +42,16 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Custom title bar (drag region). The Akholo Farm monoline icon comes from the Akholo Farms master files, on Cream. -->
+        <!-- Custom title bar (drag region). The Akholo Farm monoline icon comes from the Akholo Farm master files, on Cream. -->
         <Grid x:Name="TitleBar" Grid.ColumnSpan="2" Padding="24,0,0,0">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                 <Border Width="28" Height="28" CornerRadius="7">
                     <Image Source="ms-appx:///Assets/Brand/AppTile.png" Width="28" Height="28"
-                           AutomationProperties.Name="Akholo Farms" />
+                           AutomationProperties.Name="Akholo Farm" />
                 </Border>
                 <TextBlock Text="SeedQuest" FontSize="15" FontFamily="{StaticResource SuFontSemiBold}" FontWeight="SemiBold"
                            Foreground="{ThemeResource SuTextBrush}" VerticalAlignment="Center" />
-                <TextBlock x:Name="ByLine" Text="by Akholo Farms" FontSize="12" FontFamily="{StaticResource SuFontRegular}" Foreground="{ThemeResource SuMutedBrush}" VerticalAlignment="Center" Margin="0,2,0,0" />
+                <TextBlock x:Name="ByLine" Text="by Akholo Farm" FontSize="12" FontFamily="{StaticResource SuFontRegular}" Foreground="{ThemeResource SuMutedBrush}" VerticalAlignment="Center" Margin="0,2,0,0" />
             </StackPanel>
         </Grid>
 

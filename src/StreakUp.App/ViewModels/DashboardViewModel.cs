@@ -281,6 +281,7 @@ public sealed partial class DashboardViewModel : ObservableObject
 
     private static string FirstName()
     {
+        if (DemoMode.IsOn) return "Chikondi";
         var name = Environment.UserName.Split('.', ' ', '_')[0];
         return name.Length == 0 ? "there" : char.ToUpper(name[0], Culture) + name[1..].ToLower(Culture);
     }

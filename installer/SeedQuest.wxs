@@ -5,7 +5,7 @@
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="SeedQuest"
-           Manufacturer="Akholo Farms"
+           Manufacturer="Akholo Farm"
            Version="$(Version)"
            UpgradeCode="D6FA31CF-E844-4E54-A59E-79AC864481E2"
            Scope="perUser"

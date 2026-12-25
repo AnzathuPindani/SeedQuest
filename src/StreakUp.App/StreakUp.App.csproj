@@ -20,12 +20,12 @@
     <!-- Program.cs provides Main so the app can enforce a single running instance. -->
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <Product>SeedQuest</Product>
-    <Company>Akholo Farms</Company>
-    <Version>1.0.1</Version>
+    <Company>Akholo Farm</Company>
+    <Version>1.0.2</Version>
     <!-- The UI is English only; skip other languages' framework resources to keep the download small. -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Description>SeedQuest by Akholo Farms</Description>
-    <Copyright>© 2026 Akholo Farms</Copyright>
+    <Description>SeedQuest by Akholo Farm</Description>
+    <Copyright>© 2026 Akholo Farm</Copyright>
   </PropertyGroup>
 
   <ItemGroup>

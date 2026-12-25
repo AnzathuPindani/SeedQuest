@@ -45,6 +45,19 @@ public static class Program
 
         StartedAtSignIn = args.Contains(StartupService.MinimisedSwitch);
 
+        if (DemoMode.IsOn)
+        {
+            Directory.CreateDirectory(DemoMode.Folder!);
+            _mainInstance = AppInstance.FindOrRegisterForKey(InstanceKey + ".Demo");
+            XamlCheckProcessRequirements();
+            Application.Start(p =>
+            {
+                SynchronizationContext.SetSynchronizationContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
+                _ = new App();
+            });
+            return 0;
+        }
+
         // Notifications must be registered before the activation arguments are read.
         ReminderService.EnsureRegisteredOnce();
         ReminderService.Register();
